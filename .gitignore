@@ -1,0 +1,33 @@
+# Activity data: never commit real workouts
+*.fit
+*.FIT
+*.zip
+sets*.json
+activity.json
+garmin-activity-*/
+
+# Credentials and sessions
+.env
+.env.*
+*.token
+*tokens*/
+garmin_tokens*
+.garminconnect/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Keep the made-up example
+!examples/sets.example.json
