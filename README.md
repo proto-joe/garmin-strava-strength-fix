@@ -15,7 +15,7 @@ Garmin watches often guess the wrong exercise, the wrong rep count, or lump a wh
 1. Download the activity's **original FIT** file (the watch recording, with heart rate, calories, timers, etc.).
 2. Fetch the **edited exercise sets** that Garmin Connect shows for that activity.
 3. **Rebuild** the FIT: every non-set record is copied byte for byte, and the whole list of `set` messages is replaced with the edited sets from Garmin Connect.
-4. **Delete** the old copy of the workout on Strava and **upload** the rebuilt FIT with the same title and description.
+4. **Delete** the old copy of the workout on Strava and **upload** the rebuilt FIT with the same title. The description is not copied by default, so Strava shows just the title, the exercises and the muscle map.
 
 ### How this differs from gianwski/garmin-strava-strength-fix
 
@@ -58,7 +58,7 @@ This writes into `workout/`:
 | --- | --- |
 | `original.fit` | The original FIT file recorded by the watch |
 | `sets.json` | The edited exercise sets as Garmin Connect stores them |
-| `activity.json` | The activity title and description, to reuse on Strava |
+| `activity.json` | The activity title (to reuse on Strava) and its description (only if you choose to copy it) |
 
 **Login:** the first time, you'll be asked for your Garmin email and password (or set `GARMIN_EMAIL` / `GARMIN_PASSWORD`), plus a verification code if your account uses two-factor login. The session is cached in `~/.garmin-strava-strength-fix/garmin_tokens` (override with `GARMIN_TOKENSTORE`), so later runs don't ask again. Nothing is stored in the repo.
 
@@ -95,7 +95,7 @@ garmin-strava-fix show workout/rebuilt.fit
 
 1. In Strava, open the copy of this workout (same start time) and **delete** it. If you skip this, Strava rejects the upload as a duplicate.
 2. Go to <https://www.strava.com/upload/select> and upload `rebuilt.fit`.
-3. Set the sport type to **Weight Training** if it isn't picked automatically, and paste the title and description from Garmin Connect (saved in `activity.json`).
+3. Set the sport type to **Weight Training** if it isn't picked automatically, and paste the **title** from Garmin Connect (saved in `activity.json`). Leave the description empty by default. If you want the Garmin description on Strava too, you can optionally paste it in.
 4. Save. Strava should now show the named exercises, reps and volume from your edited workout.
 
 #### Optional: upload through the Strava API
@@ -104,7 +104,13 @@ If you have your own Strava API application (<https://www.strava.com/settings/ap
 
 ```bash
 export STRAVA_ACCESS_TOKEN=...      # your token; don't commit it
-garmin-strava-fix upload workout/rebuilt.fit --name "Strength – ..." --description "..."
+garmin-strava-fix upload workout/rebuilt.fit --name "Strength – ..."
+```
+
+By default the upload sends the title only and no description. To also copy a description, opt in:
+
+```bash
+garmin-strava-fix upload workout/rebuilt.fit --name "Strength – ..." --include-description --description "..."
 ```
 
 See [Strava's upload documentation](https://developers.strava.com/docs/uploads/). You still need to delete the old Strava copy first. The manual web upload above is the simplest path and needs no API app.

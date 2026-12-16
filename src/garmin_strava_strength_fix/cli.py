@@ -71,7 +71,18 @@ def _cmd_show(a: argparse.Namespace) -> int:
 def _cmd_upload(a: argparse.Namespace) -> int:
     from .strava import upload
 
-    upload(a.file, a.name, a.description)
+    description = a.description
+    if description and not a.include_description:
+        print(
+            "note: --description ignored; descriptions are not copied to Strava by default. "
+            "Add --include-description to send it.",
+            file=sys.stderr,
+        )
+        description = None
+    if a.include_description and not description:
+        print("error: --include-description needs --description TEXT", file=sys.stderr)
+        return 2
+    upload(a.file, a.name, description)
     return 0
 
 
@@ -102,7 +113,12 @@ def main(argv: list[str] | None = None) -> int:
     u = sub.add_parser("upload", help="optional: upload a rebuilt FIT via the Strava API (STRAVA_ACCESS_TOKEN)")
     u.add_argument("file")
     u.add_argument("--name")
-    u.add_argument("--description")
+    u.add_argument("--description", help="description text; only sent with --include-description")
+    u.add_argument(
+        "--include-description",
+        action="store_true",
+        help="also copy the description to Strava (off by default: title only)",
+    )
     u.set_defaults(func=_cmd_upload)
 
     a = p.parse_args(argv)
