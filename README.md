@@ -28,7 +28,7 @@ This tool takes a different approach: it **replaces the entire set list** with t
 Requires Python 3.10 or newer.
 
 ```bash
-git clone https://github.com/<your-username>/garmin-strava-strength-fix.git
+git clone https://github.com/proto-joe/garmin-strava-strength-fix.git
 cd garmin-strava-strength-fix
 python3 -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
