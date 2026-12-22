@@ -132,3 +132,7 @@ Exercise names that aren't in the FIT profile (for example some custom exercises
 ## Disclaimer
 
 This is an unofficial, independent open-source project, not affiliated with or endorsed by Garmin or Strava. Fetching from Garmin Connect uses unofficial Garmin endpoints (via the [`garminconnect`](https://github.com/cyberjunky/python-garminconnect) library), which Garmin can change at any time. Use at your own risk; the software is provided "as is" under the MIT license. Keep backups of your original files.
+
+## Credits
+
+Built with help from Grok 4.7.
